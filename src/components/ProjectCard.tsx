@@ -12,6 +12,8 @@ import {
   Calculator,
   Search,
   Layers,
+  CalendarCheck,
+  Download,
 } from 'lucide-react';
 import { Project } from '../types/portfolio';
 
@@ -30,6 +32,8 @@ const getProjectIcon = (iconName: string) => {
       return <Calculator className="w-5 h-5 text-[#10B981]" />;
     case 'Search':
       return <Search className="w-5 h-5 text-[#F59E0B]" />;
+    case 'CalendarCheck':
+      return <CalendarCheck className="w-5 h-5 text-[#14B8A6]" />;
     default:
       return <Smartphone className="w-5 h-5 text-[#55D6FF]" />;
   }
@@ -156,6 +160,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails
                 aria-label={`Web App for ${project.title}`}
               >
                 <Globe className="w-4 h-4" />
+              </a>
+            ) : null}
+
+            {project.links.apk ? (
+              <a
+                href={project.links.apk}
+                download={project.links.apkFileName || true}
+                className="inline-flex items-center space-x-1.5 px-3 py-2 rounded-lg border border-[#14B8A6]/35 bg-[#14B8A6]/10 text-[#14B8A6] text-xs font-semibold hover:bg-[#14B8A6] hover:text-[#07090D] transition-colors"
+                title={`Download ${project.title} APK`}
+                aria-label={`Download APK for ${project.title}`}
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>APK</span>
               </a>
             ) : null}
 

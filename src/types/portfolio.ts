@@ -4,7 +4,30 @@ export interface ProjectLinks {
   playStore?: string;
   webApp?: string;
   figma?: string;
+  apk?: string;
+  apkFileName?: string;
   details?: string;
+}
+
+export interface ApkRelease {
+  id: string;
+  projectId?: string;
+  appName: string;
+  tagline: string;
+  version: string;
+  buildType: string;
+  packageId: string;
+  fileSize: string;
+  architectures: string[];
+  platform: string;
+  downloadUrl: string;
+  fileName?: string;
+  isExternal?: boolean;
+  releasedLabel: string;
+  accentColor: string;
+  highlights: string[];
+  installSteps: string[];
+  sourceUrl?: string;
 }
 
 export interface ArchitectureStep {

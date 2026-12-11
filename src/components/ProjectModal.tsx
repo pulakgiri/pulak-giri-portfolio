@@ -13,6 +13,7 @@ import {
   Shield,
   Smartphone,
   Check,
+  Download,
 } from 'lucide-react';
 import { Project } from '../types/portfolio';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
@@ -44,6 +45,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
       project.links.demo ||
       project.links.playStore ||
       project.links.webApp ||
+      project.links.apk ||
       project.links.figma
   );
 
@@ -266,6 +268,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               >
                 <Globe className="w-4 h-4" />
                 <span>Web App</span>
+              </a>
+            ) : null}
+
+            {project.links.apk ? (
+              <a
+                href={project.links.apk}
+                download={project.links.apkFileName || true}
+                className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#14B8A6] text-[#07131A] hover:bg-[#14B8A6]/90 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download APK</span>
               </a>
             ) : null}
 

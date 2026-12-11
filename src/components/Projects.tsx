@@ -28,7 +28,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onOpenDetails }) => {
 
           <div className="flex items-center space-x-2 text-xs font-mono text-[#9BA5B5] dark:text-[#9BA5B5] text-[#64748B] bg-[#0E1219] dark:bg-[#0E1219] bg-white px-3 py-1.5 rounded-lg border border-[#202733] dark:border-[#202733] border-[#E2E8F0] w-fit">
             <Layers className="w-3.5 h-3.5 text-[#55D6FF]" />
-            <span>4 Production Case Studies</span>
+            <span>{projectsData.length} Production Case Studies</span>
           </div>
         </div>
 

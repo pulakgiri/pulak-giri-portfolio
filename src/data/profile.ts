@@ -1,6 +1,7 @@
 import {
   PersonalProfile,
   Project,
+  ApkRelease,
   SkillCategory,
   ExperienceItem,
   EducationItem,
@@ -381,6 +382,90 @@ export const projectsData: Project[] = [
       accentColor: '#F59E0B',
       icon: 'Search',
     },
+  },
+  {
+    id: 'daymark',
+    number: '05',
+    title: 'Daymark',
+    type: 'Offline-first tasks, habits & reminders',
+    description:
+      'An offline-first daily productivity app combining task management with automatic rollover, habit tracking, calendar insights, and persistent Until-Done alarms.',
+    technologies: ['Flutter', 'Dart', 'Riverpod', 'SQLite', 'Local Notifications'],
+    links: {
+      github: '',
+      demo: '',
+      apk: '/assets/app-release.apk',
+      apkFileName: 'Daymark-v1.0.0.apk',
+      details: '/projects/daymark',
+    },
+    overview:
+      'Daymark is an Android productivity application built with Flutter and Riverpod for organizing daily execution without cloud dependencies. It brings together a focused Today dashboard, tasks with automatic rollover, recurring habits, calendar and stats insights, local backup export/sharing, and Until-Done alarms that persist across device restarts.',
+    problem:
+      'Many task and habit trackers rely on constant internet connectivity, accounts, and passive notifications that are easy to swipe away and forget before a task is actually completed.',
+    solution:
+      'Daymark stores all tasks, habits, completions, and settings locally in SQLite and pairs Riverpod state management with Android exact alarms, local notifications, and boot receivers so critical Until-Done reminders survive reboots and stay active until completed.',
+    keyFeatures: [
+      'Focused Today view unifying daily tasks, habits, and active reminders',
+      'Task editor and automatic rollover service for unfinished items',
+      'Daily habit tracking with completion logging and achievement badges',
+      'Until-Done persistent reminders backed by Android exact alarms & boot receivers',
+      'Calendar timeline and Insights analytics for streaks and completion stats',
+      'Offline-first SQLite persistence with local file backup & share support',
+    ],
+    architecture: {
+      summary:
+        'A modular local-first Flutter architecture using Riverpod providers over typed repositories, SQLite persistence, and dedicated Android notification and alarm broadcast receivers.',
+      steps: [
+        { label: 'Flutter UI', sublabel: 'Today, Tasks, Habits & Insights' },
+        { label: 'Riverpod State', sublabel: 'Reactive Providers & Notifiers' },
+        { label: 'Repositories', sublabel: 'Tasks, Habits & Settings Layer' },
+        { label: 'SQLite Database', sublabel: 'Local Structured Persistence' },
+        { label: 'Domain Services', sublabel: 'Rollover, Stats, Badges & Backup' },
+        { label: 'Alarm & Notify', sublabel: 'Exact Alarms & Boot Receivers' },
+      ],
+      technicalFlowText:
+        'Flutter Feature Screens ⇄ Riverpod Providers ⇄ Repository Layer ⇄ SQLite (sqflite) + [Rollover / Stats / Backup Services & Until-Done Alarm Receivers]',
+    },
+    developmentChallenges: [
+      'Scheduling exact Android alarms and restoring pending Until-Done notifications cleanly after device reboots via BroadcastReceivers.',
+      'Designing automatic daily task rollover and timezone-aware reminder scheduling without duplicating completions.',
+      'Keeping offline SQLite state synchronized reactively across Today, Calendar, Habits, and Insights tabs.',
+    ],
+    mockupTheme: {
+      accentColor: '#14B8A6',
+      icon: 'CalendarCheck',
+    },
+  },
+];
+
+export const apkReleases: ApkRelease[] = [
+  {
+    id: 'daymark-apk',
+    projectId: 'daymark',
+    appName: 'Daymark',
+    tagline: 'Daily tasks, habits & persistent Until-Done reminders',
+    version: 'v1.0.0',
+    buildType: 'Release APK',
+    packageId: 'com.daymark.daymark',
+    fileSize: '54.5 MB',
+    architectures: ['arm64-v8a', 'armeabi-v7a', 'x86_64'],
+    platform: 'Android',
+    downloadUrl: '/assets/app-release.apk',
+    fileName: 'Daymark-v1.0.0.apk',
+    isExternal: false,
+    releasedLabel: 'Direct Install Ready',
+    accentColor: '#14B8A6',
+    highlights: [
+      '100% offline-first SQLite storage — no login or internet required',
+      'Persistent Until-Done alarms with exact alarm & reboot recovery',
+      'Includes Tasks with rollover, Habits, Calendar, Insights & local Backup',
+    ],
+    installSteps: [
+      'Tap Download APK below to save Daymark-v1.0.0.apk on your Android device.',
+      'Open the downloaded APK from your browser or Files app.',
+      'If prompted, allow "Install unknown apps" for your browser or file manager.',
+      'Tap Install, then open Daymark and grant notification/alarm permissions when asked.',
+    ],
   },
 ];
 
