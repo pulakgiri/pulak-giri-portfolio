@@ -19,13 +19,25 @@ export const AppContent: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
-  // Handle URL deep linking for projects (e.g. /#anyv-chat or hash triggers)
+  // Handle URL deep linking for projects (#daymark) and sections (#apk-downloads)
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash.replace('#', '');
+      if (!hash) return;
+
       const matchedProject = projectsData.find((p) => p.id === hash);
       if (matchedProject) {
         setSelectedProject(matchedProject);
+        return;
+      }
+
+      const targetSection = document.getElementById(hash);
+      if (targetSection) {
+        targetSection.classList.add('is-visible');
+        window.requestAnimationFrame(() => {
+          const top = targetSection.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        });
       }
     };
 

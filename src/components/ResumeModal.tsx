@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Download, FileText, CheckCircle2, MapPin, Mail, Github, GraduationCap, Briefcase } from 'lucide-react';
+import { X, Download, FileText, MapPin, Mail, Github, GraduationCap, Briefcase, Smartphone, ArrowUpRight } from 'lucide-react';
 import { personalProfile, skillsData, experienceData, educationData, projectsData } from '../data/profile';
 
 interface ResumeModalProps {
@@ -134,8 +134,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </h4>
             <div className="space-y-2.5">
               {projectsData.map((proj) => (
-                <div key={proj.id} className="text-xs space-y-0.5">
-                  <div className="flex items-center justify-between">
+                <div key={proj.id} className="text-xs space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold text-[#F4F7FB] dark:text-[#F4F7FB] text-[#0F172A]">
                       {proj.title} <span className="font-normal text-[#9BA5B5]">({proj.type})</span>
                     </span>
@@ -146,6 +146,39 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                   <p className="text-[#9BA5B5] dark:text-[#9BA5B5] text-[#64748B] line-clamp-2">
                     {proj.description}
                   </p>
+                  {proj.links.apk && (
+                    <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                      <a
+                        href="#apk-downloads"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onClose();
+                          window.history.pushState(null, '', '#apk-downloads');
+                          window.requestAnimationFrame(() => {
+                            const el = document.getElementById('apk-downloads');
+                            if (el) {
+                              el.classList.add('is-visible');
+                              const top = el.getBoundingClientRect().top + window.scrollY - 96;
+                              window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                            }
+                          });
+                        }}
+                        className="inline-flex items-center space-x-1 text-[11px] font-mono font-semibold text-[#55D6FF] hover:underline"
+                      >
+                        <Smartphone className="w-3 h-3" />
+                        <span>APK Download Section</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                      <a
+                        href={proj.links.apk}
+                        download={proj.links.apkFileName || true}
+                        className="inline-flex items-center space-x-1 text-[11px] font-mono font-semibold text-[#10B981] hover:underline"
+                      >
+                        <Download className="w-3 h-3" />
+                        <span>Direct APK ({proj.links.apkFileName || 'app-release.apk'})</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
